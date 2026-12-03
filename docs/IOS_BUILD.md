@@ -29,3 +29,8 @@ Xcode에서 Signing & Capabilities → 팀 선택 → Product → Archive → Te
 - 앱 아이콘: `assets/icon-only.png`(1024×1024). `npx @capacitor/assets generate --ios`로 iOS 아이콘 세트 생성 가능.
 - 수출 규정(암호화): 표준 HTTPS 외 암호화 없음 → `ITSAppUsesNonExemptEncryption = NO`
 - 앱 개인정보 라벨: "데이터를 수집하지 않음"
+
+## ⚠️ iOS 27 실행 즉시 종료 문제 (필수 수정)
+iOS·iPadOS 27부터 SceneDelegate(UIScene 생명주기)가 없는 앱은 실행하자마자 종료돼요.
+Capacitor 7 템플릿에는 없으니 `npx cap add ios` 뒤에 반드시 SceneDelegate.swift 추가 + Info.plist에 `UIApplicationSceneManifest` 추가가 필요해요.
+자세한 코드: 프로젝트 파일 `iOS_크래시_수정방법.md` (또는 Capacitor 9로 업그레이드하면 템플릿에 기본 포함).
