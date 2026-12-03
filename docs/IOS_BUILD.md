@@ -7,15 +7,19 @@
 - Bundle ID(안드로이드와 동일): `com.repcheck.ai` (원하면 변경 가능)
 
 ## 빌드 순서 (macOS, Xcode 16 이상, Node 20 이상)
+iOS 프로젝트(`ios/`, Swift Package Manager 방식)가 저장소에 이미 들어 있어요. **`npx cap add ios`는 하지 마세요** (아래 수정이 사라져요).
 ```
 unzip repcheck-source.zip && cd repcheck
-npm install                      # www/vendor 에 MediaPipe wasm·번들 복사, 모델 확인
-npm install @capacitor/ios@7
-npx cap add ios
-npx cap sync ios
-npx cap open ios                 # Xcode 열림
+npm install                      # www/vendor 에 MediaPipe wasm·번들 복사
+npx cap sync ios                 # 웹 파일을 ios/App/App/public 으로 복사
+npx cap open ios                 # Xcode 열림 (처음엔 패키지 받는 데 1~2분)
 ```
-Xcode에서 Signing & Capabilities → 팀 선택 → Product → Archive → TestFlight 업로드.
+Xcode에서 Signing & Capabilities → 팀 선택 → Product → Archive → App Store Connect 업로드.
+
+이미 들어 있는 설정:
+- SceneDelegate + `UIApplicationSceneManifest` (iOS 27 실행 즉시 종료 방지)
+- 버전 1.0.0, 빌드 2 / Bundle ID `com.repcheck.ai`
+- 앱 아이콘 1024px, 사진·카메라 사용 문구, `ITSAppUsesNonExemptEncryption = NO`
 
 ## Info.plist에 추가 권장
 영상은 `<input type="file" accept="video/*">`로 고르고(iOS 사진 선택기), 카메라는 직접 쓰지 않아요.
@@ -32,5 +36,5 @@ Xcode에서 Signing & Capabilities → 팀 선택 → Product → Archive → Te
 
 ## ⚠️ iOS 27 실행 즉시 종료 문제 (필수 수정)
 iOS·iPadOS 27부터 SceneDelegate(UIScene 생명주기)가 없는 앱은 실행하자마자 종료돼요.
-Capacitor 7 템플릿에는 없으니 `npx cap add ios` 뒤에 반드시 SceneDelegate.swift 추가 + Info.plist에 `UIApplicationSceneManifest` 추가가 필요해요.
+저장소의 `ios/` 프로젝트에는 이미 SceneDelegate.swift와 `UIApplicationSceneManifest`가 들어 있어요. 새로 `npx cap add ios`를 했다면 직접 추가해야 해요.
 자세한 코드: 프로젝트 파일 `iOS_크래시_수정방법.md` (또는 Capacitor 9로 업그레이드하면 템플릿에 기본 포함).
